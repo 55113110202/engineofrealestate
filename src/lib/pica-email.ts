@@ -5,10 +5,9 @@
 
 const PICA_SECRET_KEY = process.env.PICA_SECRET_KEY?.trim() || '';
 const PICA_GMAIL_CONNECTION_KEY = process.env.PICA_GMAIL_CONNECTION_KEY?.trim() || '';
-const PICA_RECIPIENT_EMAIL = process.env.PICA_RECIPIENT_EMAIL?.trim() || 'mohands.blr@gmail.com';
-
-// Action ID for Gmail send message - this is a standard Pica action ID
-const PICA_ACTION_ID = 'conn_mod_def::F_JeJ_A_TKg::cc2kvVQQTiiIiLEDauy6zQ';
+const PICA_RECIPIENT_EMAIL = process.env.PICA_RECIPIENT_EMAIL?.trim() || '';
+const PICA_ACTION_ID = process.env.PICA_ACTION_ID?.trim() || '';
+const WEBSITE_URL = process.env.NEXT_PUBLIC_WEBSITE_URL?.trim() || 'https://www.perealtors.com';
 
 export interface PropertySubmissionData {
   ownerId: string;
@@ -471,7 +470,7 @@ function formatContactInquiryEmail(data: ContactInquiryData): string {
     if (data.propertyId) lines.push(`Property ID: ${data.propertyId}`);
     if (data.propertyTitle) lines.push(`Title: ${data.propertyTitle}`);
     if (data.propertySlug) {
-      const propertyUrl = `https://www.perealtors.com/properties/${data.propertySlug}`;
+      const propertyUrl = `${WEBSITE_URL}/properties/${data.propertySlug}`;
       lines.push(`Property Link: ${propertyUrl}`);
     }
     lines.push('');
