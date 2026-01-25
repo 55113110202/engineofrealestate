@@ -1,0 +1,23 @@
+# PE Realtors
+
+PE Realtors is a premium real estate consultancy based in Bangalore, Karnataka, India. We provide a Unified Realty Service Platform offering end-to-end solutions for property buying, selling, renting, and management.
+
+## Our Services
+
+- **Property Consultation:** Expert guidance on investment, assessment, and market analysis.
+- **Legal Services:** Property verification, documentation, registration, and dispute resolution.
+- **Property Management:** Comprehensive management including tenant sourcing, rent collection, and maintenance.
+- **Property Sourcing:** finding off-market and curated property options tailored to buyer needs.
+- **Property Marketing:** Strategic marketing to attract qualified buyers and tenants.
+- **NRI Services:** Remote property management and transaction support for Non-Resident Indians.
+
+## Key Features
+
+- **OnePlaceOneView:** A unified platform to log, view, and manage all services.
+- **Certified Listings:** Verified properties to ensure safe transactions.
+- **Expert Team:** RERA consultants, advocates, and structural engineers.
+
+## Contact
+
+- **Website:** https://www.perealtors.com
+- **Location:** Bangalore, Karnataka, India
