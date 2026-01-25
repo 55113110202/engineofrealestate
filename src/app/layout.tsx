@@ -4,7 +4,6 @@ import Script from "next/script";
 import { Suspense } from "react";
 import "./globals.css";
 import { GoogleAnalyticsPageView } from "@/components/google-analytics";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -197,7 +196,6 @@ export default async function RootLayout({
         <Suspense fallback={null}>
           <GoogleAnalyticsPageView />
         </Suspense>
-        <SpeedInsights />
         {children}
         {/* Simple Analytics - 100% privacy-first analytics */}
         <Script
