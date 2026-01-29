@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { createServerClient, DATABASE_ID, COLLECTIONS, NodeID } from '@/lib/appwrite';
 import { sendSuccessSMS, REACH_US_TEMPLATE_ID } from '@/lib/msg91';
-import { sendServiceRequestEmail } from '@/lib/pica-email';
 import { applyRateLimit, createSecureErrorResponse } from '@/lib/security';
 import { ServiceSeekerFullSchema, handleValidationError } from '@/lib/validation';
 
@@ -100,33 +99,6 @@ export async function POST(request: NextRequest) {
       // Don't fail the request if SMS fails
       console.error('[API] Failed to send success SMS:', smsError.message);
       console.error('[API] SMS Error stack:', smsError.stack);
-    }
-
-    // Send email notification to pe@perealtors.com
-    try {
-      console.log('[API] Attempting to send service request email');
-      const emailResult = await sendServiceRequestEmail({
-        documentId: document.$id,
-        name: name.trim(),
-        mobile: cleanMobile,
-        email: email?.trim() || undefined,
-        selectedService: selected_service,
-        requirementDescription: requirement_description?.trim() || undefined,
-        propertyDescription: property_description?.trim() || undefined,
-        propertyAddress: property_address?.trim() || undefined,
-        propertyPhotos: property_photos || undefined,
-      });
-
-      console.log('[API] Email result:', emailResult);
-      if (emailResult.success) {
-        console.log('[API] Service request email sent successfully');
-      } else {
-        console.error('[API] Email sending failed:', emailResult.error);
-      }
-    } catch (emailError: any) {
-      // Don't fail the request if email fails
-      console.error('[API] Failed to send service request email:', emailError.message);
-      console.error('[API] Email Error stack:', emailError.stack);
     }
 
     return NextResponse.json({

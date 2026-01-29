@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { sendContactInquiryEmail } from '@/lib/pica-email';
 import { applyRateLimit, createSecureErrorResponse } from '@/lib/security';
 
 // Validation schema for contact inquiry
@@ -43,37 +42,17 @@ export async function POST(request: NextRequest) {
             throw error;
         }
 
-        const { name, mobile, propertyId, propertyTitle, propertySlug } = validatedData;
+        const { name, mobile, propertyId } = validatedData;
 
         console.log('[API] Contact inquiry received:', { name, mobile, propertyId });
 
-        // Send email notification
-        try {
-            console.log('[API] Sending contact inquiry email...');
-            const emailResult = await sendContactInquiryEmail({
-                name,
-                mobile,
-                propertyId,
-                propertyTitle,
-                propertySlug,
-            });
-
-            console.log('[API] Email result:', emailResult);
-            if (emailResult.success) {
-                console.log('[API] Contact inquiry email sent successfully');
-            } else {
-                console.error('[API] Email sending failed:', emailResult.error);
-            }
-        } catch (emailError: any) {
-            // Don't fail the request if email fails - log it
-            console.error('[API] Failed to send contact inquiry email:', emailError.message);
-        }
+        // TODO: Add alternative notification method (e.g., store in database, send via different email service)
 
         return NextResponse.json({
             success: true,
             message: 'Thank you! We will contact you soon.',
         });
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('[API] Contact Inquiry Error:', error);
         return createSecureErrorResponse(error, 500);
     }

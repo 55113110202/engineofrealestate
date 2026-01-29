@@ -3,7 +3,6 @@ import { createServerClient, DATABASE_ID, COLLECTIONS, Query } from '@/lib/appwr
 import { ID } from 'node-appwrite';
 import { generateTemplateId } from '@/lib/fieldMapping';
 import { sendSuccessSMS, LIST_PROPERTY_TEMPLATE_ID } from '@/lib/msg91';
-import { sendPropertySubmissionEmail } from '@/lib/pica-email';
 import { applyRateLimit } from '@/lib/security';
 
 /**
@@ -757,35 +756,6 @@ export async function POST(request: NextRequest) {
       // Don't fail the request if SMS fails
       console.error('[API] Failed to send success SMS:', smsError.message);
       console.error('[API] SMS Error stack:', smsError.stack);
-    }
-
-    // Send email notification to pe@perealtors.com
-    try {
-      console.log('[API] Attempting to send property submission email');
-      const emailResult = await sendPropertySubmissionEmail({
-        ownerId: ownerId,
-        ownerName: ownerDoc?.customer_name || ownerDoc?.name || undefined,
-        ownerMobile: ownerDoc?.mobile || undefined,
-        ownerEmail: ownerDoc?.email || undefined,
-        category: category,
-        propertyType: propertyType,
-        transactionType: transactionType,
-        propertyId: propertyId,
-        slug: slug,
-        associateId: associateId || undefined,
-        propertyData: propertyData,
-      });
-
-      console.log('[API] Email result:', emailResult);
-      if (emailResult.success) {
-        console.log('[API] Property submission email sent successfully');
-      } else {
-        console.error('[API] Email sending failed:', emailResult.error);
-      }
-    } catch (emailError: any) {
-      // Don't fail the request if email fails
-      console.error('[API] Failed to send property submission email:', emailError.message);
-      console.error('[API] Email Error stack:', emailError.stack);
     }
 
     return NextResponse.json({
